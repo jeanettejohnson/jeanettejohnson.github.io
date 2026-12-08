@@ -6,12 +6,153 @@
 @import "fonts";
 @import "rouge-github";
 
+// ---------- Frutiger Eco ----------
+// sunlit leaves, soft sky, frosted glass
+
+$leaf-dark:  #2f6b1f;
+$leaf:       #4c9a2a;
+$leaf-light: #9fd86b;
+$aqua:       #138a7e;
+$ink:        #34452f;
+
+// one leaf with a midrib, light coming through it
+$leaf-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d8f5a2'/%3E%3Cstop offset='1' stop-color='%236fbf3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 4C82 24 86 70 50 96C14 70 18 24 50 4Z' fill='url(%23g)'/%3E%3Cpath d='M50 10V92M50 34L34 24M50 34L66 24M50 52L30 40M50 52L70 40M50 70L34 60M50 70L66 60' stroke='%23f4ffe6' stroke-width='2' fill='none' opacity='.8'/%3E%3C/svg%3E";
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 82% 6%, rgba(255,255,255,.95) 0, rgba(255,255,255,.6) 14%, rgba(255,255,255,0) 38%),
+    radial-gradient(ellipse at 15% 100%, rgba(120,190,70,.45) 0, rgba(120,190,70,0) 55%),
+    linear-gradient(165deg, #f7fdee 0%, #e1f4cc 40%, #c6e8a9 75%, #b2dd95 100%);
+  background-attachment: fixed;
+}
+
 body {
-  background-color: #d4e0fc;
-  padding:50px;
-  font: 14px/1.5 "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color:#727272;
-  font-weight:400;
+  background: transparent;
+  padding: 50px;
+  font: 15px/1.6 "Frutiger", "Myriad Pro", "Segoe UI", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: $ink;
+  font-weight: 400;
+  position: relative;
+}
+
+// drifting leaves and soft light, behind everything
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background-image: url($leaf-svg), url($leaf-svg), url($leaf-svg), url($leaf-svg), url($leaf-svg);
+  background-repeat: no-repeat;
+  background-size: 150px, 90px, 60px, 120px, 46px;
+  background-position: 94% 8%, 4% 14%, 70% 88%, 2% 92%, 40% 4%;
+  opacity: .5;
+  filter: blur(.4px);
+}
+
+// faint glass-tower lines and light bubbles
+body::after {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 3%),
+    radial-gradient(circle at 76% 62%, rgba(255,255,255,.5) 0, rgba(255,255,255,0) 4%),
+    radial-gradient(circle at 58% 18%, rgba(255,255,255,.45) 0, rgba(255,255,255,0) 2.5%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(255,255,255,0) 1px 22px);
+  -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.4) 45%, transparent 80%);
+  mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.4) 45%, transparent 80%);
+}
+
+// frosted glass panels
+@mixin glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.5) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(60,120,30,.18), inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.wrapper { width: 880px; }
+
+header {
+  @include glass;
+  box-sizing: border-box;
+  width: 290px;
+  padding: 26px 22px;
+}
+
+section {
+  @include glass;
+  box-sizing: border-box;
+  width: 560px;
+  padding: 30px 34px;
+}
+
+footer {
+  width: 290px;
+  color: $leaf-dark;
+  a { color: $aqua; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $leaf-dark;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.9);
+}
+
+header h1 a { color: $leaf-dark; border-bottom: none; }
+header p { color: $ink; }
+
+a {
+  color: $aqua;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(19,138,126,.25);
+  &:hover { color: $leaf; border-bottom-color: $leaf; }
+}
+
+strong { color: $leaf-dark; }
+
+// glossy pill buttons in the sidebar
+header .view a {
+  display: block;
+  padding: 7px 14px;
+  border: 1px solid rgba(76,154,42,.35);
+  border-radius: 999px;
+  color: $leaf-dark;
+  font-weight: 600;
+  background: linear-gradient(180deg, #ffffff 0%, #eefadf 48%, #d6f0b8 52%, #e8f8d4 100%);
+  box-shadow: 0 2px 6px rgba(60,120,30,.15), inset 0 1px 0 #fff;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover {
+    color: $leaf-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(60,120,30,.25), inset 0 1px 0 #fff;
+  }
+}
+
+section img {
+  border-radius: 14px;
+  border: 3px solid rgba(255,255,255,.9);
+  box-shadow: 0 6px 18px rgba(60,120,30,.2);
+}
+
+blockquote { border-left-color: $leaf-light; color: $ink; }
+hr { background: rgba(76,154,42,.25); }
+
+@media print, screen and (max-width: 960px) {
+  .wrapper { width: auto; }
+  header, section, footer { width: auto; }
+  header { margin-bottom: 20px; }
+}
+
+@media print, screen and (max-width: 480px) {
+  body { padding: 16px; }
+  section { padding: 22px 18px; }
 }
 // ---
 // ---
